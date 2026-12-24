@@ -44,6 +44,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     img.src = card.href;
     img.alt = card.querySelector('img').alt;
     view.querySelector('p').textContent = card.dataset.caption || card.querySelector('strong').textContent;
+    view.classList.toggle('small', card.dataset.view === 'small');
     view.showModal();
   }));
   view.addEventListener('click', (e) => { if (e.target === view || e.target.closest('.cert-close')) view.close(); });

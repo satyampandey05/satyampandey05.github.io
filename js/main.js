@@ -33,18 +33,47 @@ document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
 
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Open certificates in a larger view (falls back to a normal link)
+// Open certificates and photos in a larger view (falls back to a normal link)
 (function () {
   const view = document.getElementById('certView');
   if (!view || !view.showModal) return;
   const img = view.querySelector('img');
-  document.querySelectorAll('.cert').forEach((card) => card.addEventListener('click', (e) => {
+  document.querySelectorAll('.cert, [data-view]').forEach((card) => card.addEventListener('click', (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     img.src = card.href;
     img.alt = card.querySelector('img').alt;
-    view.querySelector('p').textContent = card.querySelector('strong').textContent;
+    view.querySelector('p').textContent = card.dataset.caption || card.querySelector('strong').textContent;
     view.showModal();
   }));
   view.addEventListener('click', (e) => { if (e.target === view || e.target.closest('.cert-close')) view.close(); });
+})();
+
+// Convocation video: plays only my part of the clip
+(function () {
+  const box = document.querySelector('.convo-video');
+  if (!box) return;
+  const video = box.querySelector('video');
+  const btn = box.querySelector('.convo-play');
+  const start = +box.dataset.start, end = +box.dataset.end;
+  video.controls = false;
+  btn.hidden = false;
+  const show = (playing) => {
+    box.classList.toggle('playing', playing);
+    btn.setAttribute('aria-label', playing ? 'Pause the convocation video' : 'Play the convocation video');
+  };
+  btn.addEventListener('click', () => {
+    if (!video.paused) { video.pause(); return; }
+    if (video.readyState && (video.currentTime < start - 0.1 || video.currentTime >= end - 0.1)) video.currentTime = start;
+    video.play().catch(() => { video.controls = true; btn.hidden = true; });
+  });
+  video.addEventListener('playing', () => { box.classList.add('started'); show(true); });
+  video.addEventListener('pause', () => show(false));
+  video.addEventListener('timeupdate', () => {
+    if (video.currentTime < end) return;
+    video.pause();
+    show(false);
+    box.classList.remove('started');
+    video.load();   // back to the cover image
+  });
 })();

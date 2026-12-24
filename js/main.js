@@ -32,3 +32,19 @@ const spy = new IntersectionObserver((entries) => {
 document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
 
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Open certificates in a larger view (falls back to a normal link)
+(function () {
+  const view = document.getElementById('certView');
+  if (!view || !view.showModal) return;
+  const img = view.querySelector('img');
+  document.querySelectorAll('.cert').forEach((card) => card.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    img.src = card.href;
+    img.alt = card.querySelector('img').alt;
+    view.querySelector('p').textContent = card.querySelector('strong').textContent;
+    view.showModal();
+  }));
+  view.addEventListener('click', (e) => { if (e.target === view || e.target.closest('.cert-close')) view.close(); });
+})();

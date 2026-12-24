@@ -189,6 +189,9 @@ section:last-of-type { border-bottom: 0; }
 .lang { font-family: var(--mono); font-size: .72rem; color: var(--green); }
 .proj h4 { font-size: 1.05rem; margin: 6px 0; }
 .proj p { color: var(--mute); font-size: .9rem; }
+.proj-points { list-style: none; display: grid; gap: 5px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.proj-points li { position: relative; padding-left: 18px; color: var(--mute); font-size: .86rem; line-height: 1.5; }
+.proj-points li::before { content: "▸"; position: absolute; left: 0; color: var(--accent); }
 
 /* education */
 .edu-row { display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding: 12px 0; border-top: 1px dashed var(--line); }
